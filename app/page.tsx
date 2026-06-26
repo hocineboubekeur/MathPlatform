@@ -156,7 +156,8 @@ export default function HomePage() {
   const groupedLectures: { [key: string]: any[] } = {};
   courseLecturesList.forEach(lecture => {
     const match = lecture.title.match(/^(Ch\.\s*\d+|Chapitre\s*\d+|Chapter\s*\d+)/i);
-    const chapterKey = match ? match[1].replace(/^\w/, c => c.toUpperCase()) : 'General Modules';
+   //  New Code (TypeScript approved)
+const chapterKey = match ? match[1].replace(/^\w/, (c: string) => c.toUpperCase()) : 'General Modules';
     if (!groupedLectures[chapterKey]) {
       groupedLectures[chapterKey] = [];
     }
